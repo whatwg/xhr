@@ -394,9 +394,10 @@ cell in the first column is <a>this</a>'s <a>state</a>:
 <h3 id=request>Request</h3>
 
 <p class=note id=event-listeners-and-preflight>Registering one or more event listeners on an
-{{XMLHttpRequestUpload}} object will result in a <a>CORS-preflight request</a>. (That is because
-registering an event listener causes <a>upload listener</a> to be set to true, which in turn causes
-the <a>use-CORS-preflight flag</a> to be set.)
+{{XMLHttpRequestUpload}} object will result in a <a>CORS-preflight request</a> if the request is
+asynchronous and has a body. (That is because registering an event listener then causes
+<a>upload listener</a> to be set to true, which in turn causes the <a>use-CORS-preflight flag</a> to
+be set.)
 
 
 <h4 id=the-open()-method>The <code>open()</code> method</h4>
@@ -753,8 +754,9 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
     </ol>
   </ol>
 
- <li><p>If one or more event listeners are registered on <a>this</a>'s <a>upload object</a>, then
- set <a>this</a>'s <a>upload listener</a> to true.
+ <li><p>If <a>this</a>'s <a>synchronous</a> is false, <a>this</a>'s <a>request body</a> is non-null,
+ and one or more event listeners are registered on <a>this</a>'s <a>upload object</a>, then set
+ <a>this</a>'s <a>upload listener</a> to true.
 
  <li>
   <p>Let <var>req</var> be a new
