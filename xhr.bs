@@ -821,7 +821,7 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
    <a><code>send()</code> invoked</a> is false, then return.
 
    <li>
-    <p>Let <var>processRequestBodyChunkLength</var>, given a <var>bytesLength</var>, be these steps:
+    <p>Let <var>processRequestBodyChunkLength</var>, given <var>bytesLength</var>, be these steps:
 
     <ol>
      <li><p>Increase <var>requestBodyTransmitted</var> by <var>bytesLength</var>.
@@ -856,7 +856,7 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
     <!-- upload complete can never be true here I hope -->
 
    <li>
-    <p>Let <var>processResponse</var>, given a <var>response</var>, be these steps:
+    <p>Let <var>processResponse</var>, given <var>response</var>, be these steps:
 
     <ol>
      <li><p>Set <a>this</a>'s <a for=XMLHttpRequest>response</a> to <var>response</var>.
@@ -950,7 +950,7 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
    <li><p>Let <var>processedResponse</var> be false.
 
    <li>
-    <p>Let <var>processResponseConsumeBody</var>, given a <var>response</var> and
+    <p>Let <var>processResponseConsumeBody</var>, given <var>response</var> and
     <var>nullOrFailureOrBytes</var>, be these steps:
 
     <ol>
@@ -985,8 +985,8 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
   </ol>
 </ol>
 
-<p id=handle-response-end-of-file>To <dfn>handle response end-of-body</dfn> for an
-{{XMLHttpRequest}} object <var>xhr</var>, run these steps:
+<p id=handle-response-end-of-file>To <dfn>handle response end-of-body</dfn> for <var>xhr</var> (an
+{{XMLHttpRequest}} object):
 
 <ol>
  <li><p><a>Handle errors</a> for <var>xhr</var>.
@@ -1019,7 +1019,7 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
  <var>transmitted</var> and <var>length</var>.
 </ol>
 
-<p>To <dfn>handle errors</dfn> for an {{XMLHttpRequest}} object <var>xhr</var>, run these steps:
+<p>To <dfn>handle errors</dfn> for <var>xhr</var> (an {{XMLHttpRequest}} object):
 
 <ol>
  <li><p>If <var>xhr</var>'s <a><code>send()</code> invoked</a> is false, then return.
@@ -1038,8 +1038,8 @@ return <a>this</a>'s <a>cross-origin credentials</a>.
  {{XMLHttpRequestEventTarget/error}}, and "{{NetworkError!!exception}}" {{DOMException}}.
 </ol>
 
-<p>The <dfn>request error steps</dfn> for an {{XMLHttpRequest}} object <var>xhr</var>,
-<var>event</var>, and optionally <var>exception</var> are:
+<p>The <dfn>request error steps</dfn> for <var>xhr</var> (an {{XMLHttpRequest}} object),
+<var>event</var>, and an optional <var>exception</var> are:
 
 <ol>
  <li><p>Set <var>xhr</var>'s <a>state</a> to <i>done</i>.
@@ -1224,8 +1224,8 @@ transfer-encoding: chunked</code></pre>
 
 <h4 id=response-body>Response body</h4>
 
-<p>To <dfn id=response-mime-type>get a response MIME type</dfn> for an {{XMLHttpRequest}} object
-<var>xhr</var>, run these steps:
+<p>To <dfn id=response-mime-type>get a response MIME type</dfn> for <var>xhr</var> (an
+{{XMLHttpRequest}} object):
 
 <ol>
  <li><p>Let <var>mimeType</var> be the result of <a for="header list">extracting a MIME type</a>
@@ -1236,8 +1236,8 @@ transfer-encoding: chunked</code></pre>
  <li><p>Return <var>mimeType</var>.
 </ol>
 
-<p>To <dfn id=final-mime-type>get a final MIME type</dfn> for an {{XMLHttpRequest}} object
-<var>xhr</var>, run these steps:
+<p>To <dfn id=final-mime-type>get a final MIME type</dfn> for <var>xhr</var> (an
+{{XMLHttpRequest}} object):
 
 <ol>
  <li><p>If <var>xhr</var>'s <a>override MIME type</a> is null, return the result of
@@ -1246,8 +1246,8 @@ transfer-encoding: chunked</code></pre>
  <li><p>Return <var>xhr</var>'s <a>override MIME type</a>.
 </ol>
 
-<p>To <dfn id=final-charset>get a final encoding</dfn> for an {{XMLHttpRequest}} object
-<var>xhr</var>, run these steps:
+<p>To <dfn id=final-charset>get a final encoding</dfn> for <var>xhr</var> (an
+{{XMLHttpRequest}} object):
 
 <ol>
  <li><p>Let <var>label</var> be null.
@@ -1276,8 +1276,8 @@ not be web compatible.
 
 <hr>
 
-<p>To <dfn id=document-response>set a document response</dfn> for an {{XMLHttpRequest}} object
-<var>xhr</var>, run these steps:
+<p>To <dfn id=document-response>set a document response</dfn> for <var>xhr</var> (an
+{{XMLHttpRequest}} object):
 
 <ol>
  <li><p>If <var>xhr</var>'s <a for=XMLHttpRequest>response</a>'s <a for=response>body</a> is null,
@@ -1345,8 +1345,8 @@ not be web compatible.
  <li><p>Set <var>xhr</var>'s <a>response object</a> to <var>document</var>.
 </ol>
 
-<p>To <dfn id="text-response" lt="getting a text response">get a text response</dfn> for an
-{{XMLHttpRequest}} object <var>xhr</var>, run these steps:
+<p>To <dfn id="text-response" lt="getting a text response">get a text response</dfn> for
+<var>xhr</var> (an {{XMLHttpRequest}} object):
 
 <ol>
  <li><p>If <var>xhr</var>'s <a for=XMLHttpRequest>response</a>'s <a for=response>body</a> is null,
