@@ -1301,19 +1301,12 @@ not be web compatible.
   <ol>
    <li><p>Let <var>charset</var> be the result of <a>get a final encoding</a> for <var>xhr</var>.
 
-   <li><p>If <var>charset</var> is null,
-   <a lt="prescan a byte stream to determine its encoding">prescan</a>
-   the first 1024 bytes of <var>xhr</var>'s <a>received bytes</a> and if
-   that does not terminate unsuccessfully then let <var>charset</var> be
-   the return value.
-
-   <li><p>If <var>charset</var> is null, then set <var>charset</var> to <a>UTF-8</a>.
-
    <li><p>Let <var>document</var> be a
    <a for=/>document</a> that
    represents the result parsing <var>xhr</var>'s <a>received bytes</a> following the rules set
-   forth in the HTML Standard for an HTML parser with scripting disabled and
-   <a>a known definite encoding</a> <var>charset</var>.
+   forth in the HTML Standard for an HTML parser with scripting disabled and, if
+   <var>charset</var> is non-null, <a>a known definite encoding</a> <var>charset</var>, or
+   otherwise with its <a>UTF-8 fallback flag</a> set to true.
    [[!HTML]]
 
    <li><p>Flag <var>document</var> as an
