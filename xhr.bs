@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: XMLHttpRequest
 Shortname: xhr
-Text Macro: TWITTER xhrstandard
 Text Macro: LATESTRD 2026-08
 Abstract: The XMLHttpRequest Standard defines an API that provides scripted client functionality for transferring data between a client and a server.
 Translation: ja https://triple-underscore.github.io/XHR-ja.html
