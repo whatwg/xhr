@@ -1257,7 +1257,7 @@ transfer-encoding: chunked</code></pre>
  <li><p>If <var>responseMIME</var>'s <a for="MIME type">parameters</a>["<code>charset</code>"]
  <a for=map>exists</a>, then set <var>label</var> to it.
 
- <li><p>If <var>xhr</var>'s <a>override MIME type</a>'s
+ <li><p>If <var>xhr</var>'s <a>override MIME type</a> is non-null and its
  <a for="MIME type">parameters</a>["<code>charset</code>"] <a for=map>exists</a>, then set
  <var>label</var> to it.
 
