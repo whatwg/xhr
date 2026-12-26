@@ -240,7 +240,7 @@ interface XMLHttpRequest : XMLHttpRequestEventTarget {
  "<code>document</code>", "<code>json</code>", and "<code>text</code>"; initially the empty string.
 
  <dt><dfn>response object</dfn>
- <dd>An object, failure, or null, initially null.
+ <dd>A JavaScript value or failure, initially null.
 
  <dt><dfn for=XMLHttpRequest>fetch controller</dfn>
  <dd>A <a for=/>fetch controller</a>, initially a new <a for=/>fetch controller</a>.
@@ -1494,10 +1494,10 @@ steps are:
    <li><p>If <a>this</a>'s <a for=XMLHttpRequest>response</a>'s <a for=response>body</a> is null,
    then return null.
 
-   <li><p>Let <var>jsonObject</var> be the result of running <a>parse JSON from bytes</a> on
+   <li><p>Let <var>jsonValue</var> be the result of running <a>parse JSON from bytes</a> on
    <a>this</a>'s <a>received bytes</a>. If that threw an exception, then return null.
 
-   <li><p>Set <a>this</a>'s <a>response object</a> to <var>jsonObject</var>.
+   <li><p>Set <a>this</a>'s <a>response object</a> to <var>jsonValue</var>.
   </ol>
 
  <li><p>Return <a>this</a>'s <a>response object</a>.
